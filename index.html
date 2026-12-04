@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FLEETTRACK PRO | Vehicle Management</title>
+
+<style>
+:root{
+--bg:#090d14;
+--panel:#121a26;
+--panel2:#192536;
+--border:#26364a;
+--blue:#55c8ff;
+--green:#39d6a0;
+--red:#ff737e;
+--yellow:#f4c56b;
+--text:#f4f7fb;
+--muted:#91a0b4;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+}
+
+button,input,select{
+font:inherit;
+}
+
+button{
+cursor:pointer;
+border:0;
+border-radius:8px;
+padding:11px 16px;
+background:var(--blue);
+color:#07131b;
+font-weight:bold;
+}
+
+button:hover{
+opacity:.85;
+}
+
+.sidebar{
+position:fixed;
+width:245px;
+height:100vh;
+background:#101722;
+border-right:1px solid var(--border);
+padding:28px 18px;
+z-index:10;
+}
+
+.logo{
+font-size:24px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+.logo span{
+color:var(--blue);
+}
+
+.logo-sub{
+font-size:10px;
+letter-spacing:2px;
+color:var(--muted);
+margin-top:8px;
+margin-bottom:40px;
+}
+
+.nav-title{
+font-size:10px;
+letter-spacing:2px;
+color:#64758b;
+margin:25px 10px 12px;
+}
+
+.nav{
+display:block;
+width:100%;
+background:transparent;
+color:#aab7c8;
+text-align:left;
+margin:5px 0;
+padding:14px;
+font-size:13px;
+}
+
+.nav.active,
+.nav:hover{
+background:#1c3044;
+color:var(--blue);
+}
+
+main{
+margin-left:245px;
+padding:32px;
+max-width:1600px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:28px;
+}
+
+.topbar h1{
+font-size:27px;
+}
+
+.topbar p{
+font-size:13px;
+color:var(--muted);
+margin-top:8px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:16px;
+margin-bottom:24px;
+}
+
+.card,.panel{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:13px;
+padding:22px;
+}
+
+.card small{
+color:var(--muted);
+font-size:12px;
+}
+
+.card h2{
+font-size:32px;
+margin-top:17px;
+}
+
+.card p{
+font-size:11px;
+color:var(--blue);
+margin-top:8px;
+}
+
+.panel{
+margin-bottom:22px;
+}
+
+.panel-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:20px;
+}
+
+.secondary{
+background:#29384a;
+color:white;
+}
+
+.danger{
+background:#4b2830;
+color:#ff9ca4;
+}
+
+input,select{
+width:100%;
+padding:13px;
+background:#0b121d;
+border:1px solid var(--border);
+border-radius:8px;
+color:white;
+outline:none;
+}
+
+input:focus,select:focus{
+border-color:var(--blue);
+}
+
+label{
+display:block;
+font-size:12px;
+color:#aab8c9;
+margin-bottom:8px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:17px;
+}
+
+.full{
+grid-column:1/-1;
+}
+
+.form-actions{
+display:flex;
+gap:10px;
+margin-top:22px;
+}
+
+.vehicle-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+
+.vehicle{
+background:#111a26;
+border:1px solid var(--border);
+border-radius:12px;
+overflow:hidden;
+}
+
+.vehicle img{
+width:100%;
+height:155px;
+object-fit:cover;
+background:#202b39;
+}
+
+.vehicle-info{
+padding:17px;
+}
+
+.vehicle-info h3{
+margin-bottom:8px;
+}
+
+.muted{
+font-size:12px;
+color:var(--muted);
+line-height:1.8;
+}
+
+.price{
+font-size:18px;
+font-weight:bold;
+margin-top:13px;
+}
+
+.badge{
+display:inline-block;
+padding:7px 11px;
+border-radius:30px;
+font-size:11px;
+margin-top:12px;
+}
+
+.available{
+background:#153c30;
+color:var(--green);
+}
+
+.rented{
+background:#48252c;
+color:#ff9999;
+}
+
+.completed{
+background:#393324;
+color:var(--yellow);
+}
+
+.actions{
+display:flex;
+gap:8px;
+margin-top:15px;
+}
+
+.small{
+padding:8px 12px;
+font-size:11px;
+}
+
+.table-wrap{
+overflow-x:auto;
+}
+
+table{
+width:100%;
+min-width:650px;
+border-collapse:collapse;
+}
+
+th,td{
+padding:15px 12px;
+text-align:left;
+border-bottom:1px solid var(--border);
+font-size:12px;
+}
+
+th{
+color:var(--muted);
+font-weight:500;
+}
+
+.hidden{
+display:none!important;
+}
+
+.empty{
+text-align:center;
+padding:35px;
+color:var(--muted);
+}
+
+.calendar{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+}
+
+.day{
+min-height:65px;
+background:#111b28;
+border-radius:8px;
+padding:10px 3px;
+text-align:center;
+font-size:13px;
+}
+
+.day.head{
+min-height:auto;
+background:#202c3b;
+color:var(--blue);
+font-weight:bold;
+}
+
+.day.booked{
+background:#47252c;
+color:#ffaaaa;
+}
+
+.day.return{
+background:#174234;
+color:var(--green);
+}
+
+.day.today{
+border:1px solid var(--blue);
+}
+
+.day small{
+display:block;
+font-size:9px;
+margin-top:7px;
+}
+
+.legend{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:18px;
+font-size:12px;
+color:var(--muted);
+}
+
+.toast{
+position:fixed;
+bottom:25px;
+right:25px;
+padding:15px 20px;
+background:#20384c;
+border:1px solid var(--blue);
+border-radius:9px;
+display:none;
+z-index:100;
+}
+
+@media(max-width:1100px){
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+.vehicle-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:750px){
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+padding:16px;
+}
+
+.logo{
+font-size:21px;
+}
+
+.logo-sub{
+margin-bottom:15px;
+}
+
+.nav-title{
+display:none;
+}
+
+.nav-container{
+display:flex;
+overflow-x:auto;
+gap:5px;
+}
+
+.nav{
+width:auto;
+white-space:nowrap;
+padding:11px;
+font-size:12px;
+}
+
+main{
+margin:0;
+padding:18px;
+}
+}
+
+@media(max-width:500px){
+.stats,.vehicle-grid,.form-grid{
+grid-template-columns:1fr;
+}
+
+.full{
+grid-column:auto;
+}
+
+.topbar h1{
+font-size:22px;
+}
+
+.calendar{
+gap:3px;
+}
+
+.day{
+min-height:52px;
+font-size:11px;
+padding:7px 1px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+<div class="logo">FLEET<span>TRACK</span></div>
+<div class="logo-sub">VEHICLE MANAGEMENT PRO</div>
+
+<div class="nav-title">MAIN MENU</div>
+
+<div class="nav-container">
+<button class="nav active" data-page="dashboard">▦ Dashboard</button>
+<button class="nav" data-page="vehicles">▣ Vehicles</button>
+<button class="nav" data-page="rentals">▤ Rentals</button>
+<button class="nav" data-page="calendar">▦ Calendar</button>
+<button class="nav" data-page="history">◷ History</button>
+</div>
+
+<div class="nav-title">MANAGEMENT</div>
+
+<button class="nav" data-page="addVehicle">＋ Add Vehicle</button>
+<button class="nav" data-page="addRental">＋ New Rental</button>
+
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+<div class="topbar">
+<div>
+<h1>Dashboard</h1>
+<p>Vehicle rental management overview.</p>
+</div>
+<button onclick="go('addVehicle')">+ Add Vehicle</button>
+</div>
+
+<div class="stats">
+
+<div class="card">
+<small>TOTAL VEHICLES</small>
+<h2 id="total">0</h2>
+<p>Registered vehicles</p>
+</div>
+
+<div class="card">
+<small>AVAILABLE</small>
+<h2 id="available">0</h2>
+<p>Ready for rental</p>
+</div>
+
+<div class="card">
+<small>RENTED</small>
+<h2 id="rented">0</h2>
+<p>Currently rented</p>
+</div>
+
+<div class="card">
+<small>TOTAL BOOKINGS</small>
+<h2 id="bookings">0</h2>
+<p>Recorded rentals</p>
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="panel-head">
+<h3>Recent Rentals</h3>
+<button class="secondary" onclick="go('rentals')">View All</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>VEHICLE</th>
+<th>CUSTOMER</th>
+<th>START</th>
+<th>RETURN</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody id="recent"></tbody>
+</table>
+</div>
+
+</div>
+
+</section>
+
+<!-- VEHICLES -->
+
+<section id="vehicles" class="hidden">
+
+<div class="topbar">
+<div>
+<h1>Vehicles</h1>
+<p>Manage your vehicle collection.</p>
+</div>
+<button onclick="go('addVehicle')">+ Add Vehicle</button>
+</div>
+
+<div class="panel">
+<input id="search" placeholder="Search vehicles..." oninput="renderVehicles()">
+</div>
+
+<div class="vehicle-grid" id="vehicleList"></div>
+
+</section>
+
+<!-- ADD VEHICLE -->
+
+<section id="addVehicle" class="hidden">
+
+<div class="topbar">
+<div>
+<h1 id="vehicleTitle">Add Vehicle</h1>
+<p>Enter vehicle details.</p>
+</div>
+</div>
+
+<div class="panel">
+
+<div class="form-grid">
+
+<div>
+<label>Vehicle Name *</label>
+<input id="vname" placeholder="Hyundai i20">
+</div>
+
+<div>
+<label>Registration Number *</label>
+<input id="vnumber" placeholder="KL 10 AB 1234">
+</div>
+
+<div>
+<label>Vehicle Type</label>
+<select id="vtype">
+<option>Car</option>
+<option>Bike</option>
+<option>Van</option>
+<option>Bus</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Model / Year</label>
+<input id="vmodel" placeholder="2022">
+</div>
+
+<div>
+<label>Rent Per Day (₹) *</label>
+<input id="vrent" type="number" min="0" placeholder="1500">
+</div>
+
+<div>
+<label>Image URL (Optional)</label>
+<input id="vimage" placeholder="Image URL">
+</div>
+
+</div>
+
+<div class="form-actions">
+<button onclick="saveVehicle()">Save Vehicle</button>
+<button class="secondary" onclick="go('vehicles')">Cancel</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- RENTALS -->
+
+<section id="rentals" class="hidden">
+
+<div class="topbar">
+<div>
+<h1>Rentals</h1>
+<p>Manage all bookings.</p>
+</div>
+<button onclick="go('addRental')">+ New Rental</button>
+</div>
+
+<div class="panel table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>VEHICLE</th>
+<th>CUSTOMER</th>
+<th>PHONE</th>
+<th>START</th>
+<th>RETURN</th>
+<th>AMOUNT</th>
+<th>STATUS</th>
+<th>ACTION</th>
+</tr>
+</thead>
+<tbody id="rentalList"></tbody>
+</table>
+
+</div>
+</section>
+
+<!-- NEW RENTAL -->
+
+<section id="addRental" class="hidden">
+
+<div class="topbar">
+<div>
+<h1>New Rental</h1>
+<p>Create a vehicle rental record.</p>
+</div>
+</div>
+
+<div class="panel">
+
+<div class="form-grid">
+
+<div class="full">
+<label>Select Vehicle *</label>
+<select id="rvehicle"></select>
+</div>
+
+<div>
+<label>Customer Name *</label>
+<input id="rname" placeholder="Customer name">
+</div>
+
+<div>
+<label>Phone Number *</label>
+<input id="rphone" type="tel" placeholder="Phone number">
+</div>
+
+<div>
+<label>Start Date *</label>
+<input id="rstart" type="date">
+</div>
+
+<div>
+<label>Return Date *</label>
+<input id="rend" type="date">
+</div>
+
+<div>
+<label>Total Rent (₹) *</label>
+<input id="ramount" type="number" min="0" placeholder="5000">
+</div>
+
+<div>
+<label>Advance Paid (₹)</label>
+<input id="radvance" type="number" min="0" placeholder="1000">
+</div>
+
+</div>
+
+<div class="form-actions">
+<button onclick="saveRental()">Save Rental</button>
+<button class="secondary" onclick="go('rentals')">Cancel</button>
+</div>
+
+</div>
+</section>
+
+<!-- CALENDAR -->
+
+<section id="calendar" class="hidden">
+
+<div class="topbar">
+<div>
+<h1>Rental Calendar</h1>
+<p>View rental dates month by month.</p>
+</div>
+</div>
+
+<div class="panel">
+
+<div class="panel-head">
+<button class="secondary" onclick="changeMonth(-1)">← Previous</button>
+<h3 id="monthTitle"></h3>
+<button class="secondary" onclick="changeMonth(1)">Next →</button>
+</div>
+
+<div class="calendar" id="calendarGrid"></div>
+
+<div class="legend">
+<span>🟥 Rental Period</span>
+<span>🟩 Return Date</span>
+<span>🔵 Today</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section id="history" class="hidden">
+
+<div class="topbar">
+<div>
+<h1>Rental History</h1>
+<p>All previous and current bookings.</p>
+</div>
+</div>
+
+<div class="panel table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>VEHICLE</th>
+<th>CUSTOMER</th>
+<th>PHONE</th>
+<th>START</th>
+<th>RETURN</th>
+<th>TOTAL</th>
+<th>ADVANCE</th>
+</tr>
+</thead>
+<tbody id="historyList"></tbody>
+</table>
+
+</div>
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// DATABASE
+
+const $ = id => document.getElementById(id);
+
+function loadData(key){
+try{
+const data = JSON.parse(localStorage.getItem(key) || '[]');
+return Array.isArray(data) ? data : [];
+}catch(error){
+return [];
+}
+}
+
+let vehicles = loadData('fleettrack_vehicles');
+let rentals = loadData('fleettrack_rentals');
+
+let editingId = null;
+
+let month = new Date().getMonth();
+let year = new Date().getFullYear();
+
+function saveData(){
+localStorage.setItem('fleettrack_vehicles',JSON.stringify(vehicles));
+localStorage.setItem('fleettrack_rentals',JSON.stringify(rentals));
+}
+
+function escapeHTML(value){
+return String(value ?? '').replace(/[&<>"']/g,char=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[char]));
+}
+
+function today(){
+const d = new Date();
+return d.getFullYear()+'-'+
+String(d.getMonth()+1).padStart(2,'0')+'-'+
+String(d.getDate()).padStart(2,'0');
+}
+
+function formatDate(date){
+if(!date)return '-';
+return new Date(date+'T00:00:00').toLocaleDateString('en-IN');
+}
+
+function notify(message){
+const box = $('toast');
+box.textContent = message;
+box.style.display = 'block';
+clearTimeout(window.toastTimer);
+window.toastTimer = setTimeout(()=>{
+box.style.display='none';
+},2500);
+}
+
+// NAVIGATION
+
+function go(page){
+
+document.querySelectorAll('main section').forEach(section=>{
+section.classList.add('hidden');
+});
+
+$(page).classList.remove('hidden');
+
+document.querySelectorAll('.nav').forEach(button=>{
+button.classList.toggle('active',button.dataset.page===page);
+});
+
+if(page==='addVehicle')resetVehicleForm();
+if(page==='addRental')prepareRental();
+
+renderAll();
+}
+
+document.querySelectorAll('.nav[data-page]').forEach(button=>{
+button.addEventListener('click',()=>{
+go(button.dataset.page);
+});
+});
+
+// VEHICLES
+
+function resetVehicleForm(){
+editingId=null;
+$('vehicleTitle').textContent='Add Vehicle';
+
+['vname','vnumber','vmodel','vrent','vimage'].forEach(id=>{
+$(id).value='';
+});
+
+$('vtype').value='Car';
+}
+
+function saveVehicle(){
+
+const name=$('vname').value.trim();
+const number=$('vnumber').value.trim().toUpperCase();
+const rent=$('vrent').value;
+
+if(!name||!number||rent===''||!Number.isFinite(Number(rent))||Number(rent)<0){
+notify('Please fill all required details.');
+return;
+}
+
+if(vehicles.some(v=>v.number===number&&v.id!==editingId)){
+notify('Registration number already exists.');
+return;
+}
+
+const vehicle={
+id:editingId||Date.now(),
+name,
+number,
+type:$('vtype').value,
+model:$('vmodel').value.trim(),
+rent:Number(rent),
+image:$('vimage').value.trim()
+};
+
+if(editingId){
+vehicles=vehicles.map(v=>v.id===editingId?vehicle:v);
+}else{
+vehicles.push(vehicle);
+}
+
+saveData();
+notify('Vehicle saved successfully.');
+go('vehicles');
+}
+
+function editVehicle(id){
+
+const v=vehicles.find(v=>v.id===id);
+if(!v)return;
+
+editingId=id;
+
+$('vehicleTitle').textContent='Edit Vehicle';
+$('vname').value=v.name;
+$('vnumber').value=v.number;
+$('vtype').value=v.type;
+$('vmodel').value=v.model;
+$('vrent').value=v.rent;
+$('vimage').value=v.image;
+
+go('addVehicle');
+
+editingId=id;
+$('vehicleTitle').textContent='Edit Vehicle';
+$('vname').value=v.name;
+$('vnumber').value=v.number;
+$('vtype').value=v.type;
+$('vmodel').value=v.model;
+$('vrent').value=v.rent;
+$('vimage').value=v.image;
+}
+
+function deleteVehicle(id){
+
+if(rentals.some(r=>r.vehicleId===id)){
+notify('Vehicle has rental history. Cannot delete.');
+return;
+}
+
+if(!confirm('Delete this vehicle?'))return;
+
+vehicles=vehicles.filter(v=>v.id!==id);
+saveData();
+renderAll();
+notify('Vehicle deleted.');
+}
+
+function vehicleStatus(v){
+
+const current=today();
+
+return rentals.some(r=>
+r.vehicleId===v.id &&
+r.start<=current &&
+r.end>=current
+)?'Rented':'Available';
+}
+
+function renderVehicles(){
+
+const query=$('search')?.value.toLowerCase()||'';
+
+const list=vehicles.filter(v=>
+(v.name+' '+v.number).toLowerCase().includes(query)
+);
+
+$('vehicleList').innerHTML=list.map(v=>{
+
+const status=vehicleStatus(v);
+
+const image=v.image
+?escapeHTML(v.image)
+:'https://placehold.co/600x300/182332/55c8ff?text=Vehicle';
+
+return `
+<div class="vehicle">
+
+<img src="${image}" onerror="this.onerror=null;this.src='https://placehold.co/600x300/182332/55c8ff?text=Vehicle'">
+
+<div class="vehicle-info">
+
+<h3>${escapeHTML(v.name)}</h3>
+
+<p class="muted">
+${escapeHTML(v.number)}<br>
+${escapeHTML(v.type)} • ${escapeHTML(v.model)}
+</p>
+
+<div class="price">₹${v.rent} / day</div>
+
+<span class="badge ${status==='Rented'?'rented':'available'}">
+${status}
+</span>
+
+<div class="actions">
+<button class="secondary small" onclick="editVehicle(${v.id})">Edit</button>
+<button class="danger small" onclick="deleteVehicle(${v.id})">Delete</button>
+</div>
+
+</div>
+</div>
+`;
+
+}).join('')||'<div class="empty">No vehicles found.</div>';
+}
+
+// RENTALS
+
+function prepareRental(){
+
+$('rvehicle').innerHTML=vehicles.map(v=>`
+<option value="${v.id}">
+${escapeHTML(v.name)} - ${escapeHTML(v.number)}
+</option>
+`).join('');
+
+$('rvehicle').disabled=vehicles.length===0;
+
+$('rstart').value=today();
+
+['rname','rphone','rend','ramount','radvance'].forEach(id=>{
+$(id).value='';
+});
+
+if(!vehicles.length)notify('Please add a vehicle first.');
+}
+
+function saveRental(){
+
+const vehicleId=Number($('rvehicle').value);
+const name=$('rname').value.trim();
+const phone=$('rphone').value.trim();
+const start=$('rstart').value;
+const end=$('rend').value;
+const amount=$('ramount').value;
+const advance=Number($('radvance').value||0);
+
+if(!vehicles.some(v=>v.id===vehicleId)){
+notify('Select a valid vehicle.');
+return;
+}
+
+if(!name||!phone||!start||!end||amount===''){
+notify('Fill all required fields.');
+return;
+}
+
+if(end<start){
+notify('Return date cannot be before start date.');
+return;
+}
+
+if(!Number.isFinite(Number(amount))||Number(amount)<0||!Number.isFinite(advance)||advance<0||advance>Number(amount)){
+notify('Check the rental amount and advance.');
+return;
+}
+
+const conflict=rentals.some(r=>
+r.vehicleId===vehicleId &&
+start<=r.end &&
+end>=r.start
+);
+
+if(conflict){
+notify('Vehicle already booked for these dates.');
+return;
+}
+
+rentals.push({
+id:Date.now(),
+vehicleId,
+name,
+phone,
+start,
+end,
+amount:Number(amount),
+advance
+});
+
+saveData();
+notify('Rental booking saved.');
+go('rentals');
+}
+
+function deleteRental(id){
+
+if(!confirm('Delete this rental?'))return;
+
+rentals=rentals.filter(r=>r.id!==id);
+
+saveData();
+renderAll();
+notify('Rental deleted.');
+}
+
+function getRentalStatus(r){
+
+if(r.end<today())return 'Completed';
+if(r.start>today())return 'Upcoming';
+return 'Active';
+}
+
+// TABLES
+
+function renderTables(){
+
+const sorted=[...rentals].sort((a,b)=>b.id-a.id);
+
+$('rentalList').innerHTML=sorted.map(r=>{
+
+const v=vehicles.find(v=>v.id===r.vehicleId);
+
+return `
+<tr>
+<td>${escapeHTML(v?.name||'Unknown')}</td>
+<td>${escapeHTML(r.name)}</td>
+<td>${escapeHTML(r.phone)}</td>
+<td>${formatDate(r.start)}</td>
+<td>${formatDate(r.end)}</td>
+<td>₹${r.amount}</td>
+<td>${getRentalStatus(r)}</td>
+<td><button class="danger small" onclick="deleteRental(${r.id})">Delete</button></td>
+</tr>
+`;
+
+}).join('')||'<tr><td colspan="8" class="empty">No rentals found.</td></tr>';
+
+$('historyList').innerHTML=sorted.map(r=>{
+
+const v=vehicles.find(v=>v.id===r.vehicleId);
+
+return `
+<tr>
+<td>${escapeHTML(v?.name||'Unknown')}</td>
+<td>${escapeHTML(r.name)}</td>
+<td>${escapeHTML(r.phone)}</td>
+<td>${formatDate(r.start)}</td>
+<td>${formatDate(r.end)}</td>
+<td>₹${r.amount}</td>
+<td>₹${r.advance}</td>
+</tr>
+`;
+
+}).join('')||'<tr><td colspan="7" class="empty">No history found.</td></tr>';
+
+$('recent').innerHTML=sorted.slice(0,5).map(r=>{
+
+const v=vehicles.find(v=>v.id===r.vehicleId);
+
+return `
+<tr>
+<td>${escapeHTML(v?.name||'Unknown')}</td>
+<td>${escapeHTML(r.name)}</td>
+<td>${formatDate(r.start)}</td>
+<td>${formatDate(r.end)}</td>
+<td>${getRentalStatus(r)}</td>
+</tr>
+`;
+
+}).join('')||'<tr><td colspan="5" class="empty">No recent rentals.</td></tr>';
+}
+
+// DASHBOARD
+
+function renderDashboard(){
+
+$('total').textContent=vehicles.length;
+
+$('available').textContent=
+vehicles.filter(v=>vehicleStatus(v)==='Available').length;
+
+$('rented').textContent=
+vehicles.filter(v=>vehicleStatus(v)==='Rented').length;
+
+$('bookings').textContent=rentals.length;
+}
+
+// CALENDAR
+
+function changeMonth(amount){
+
+month+=amount;
+
+if(month>11){
+month=0;
+year++;
+}
+
+if(month<0){
+month=11;
+year--;
+}
+
+renderCalendar();
+}
+
+function renderCalendar(){
+
+const first=new Date(year,month,1);
+const days=new Date(year,month+1,0).getDate();
+
+$('monthTitle').textContent=
+first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+
+let html=['SUN','MON','TUE','WED','THU','FRI','SAT']
+.map(d=>`<div class="day head">${d}</div>`).join('');
+
+for(let i=0;i<first.getDay();i++){
+html+='<div class="day"></div>';
+}
+
+for(let d=1;d<=days;d++){
+
+const date=year+'-'+
+String(month+1).padStart(2,'0')+'-'+
+String(d).padStart(2,'0');
+
+const active=rentals.filter(r=>r.start<=date&&r.end>=date);
+
+const returning=rentals.some(r=>r.end===date);
+
+let css=returning?'return':active.length?'booked':'';
+
+if(date===today())css+=' today';
+
+html+=`
+<div class="day ${css}" title="${escapeHTML(active.map(r=>r.name).join(', '))}">
+${d}
+${active.length?`<small>${active.length} booking(s)</small>`:''}
+</div>
+`;
+}
+
+$('calendarGrid').innerHTML=html;
+}
+
+// REFRESH
+
+function renderAll(){
+
+renderDashboard();
+renderVehicles();
+renderTables();
+renderCalendar();
+
+}
+
+renderAll();
+
+</script>
+
+</body>
+</html>
